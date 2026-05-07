@@ -1,0 +1,727 @@
+/* ─────────────────────────────────────────────────────────────
+   Boslei — globals.css
+   Reconstructed dark planning UI. Inspired by Linear/Notion,
+   coherent with Centro-Hogar hub aesthetic.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --bg-0: #07090d;
+  --bg-1: #0b0e14;
+  --bg-2: #11151d;
+  --bg-3: #181d27;
+  --bg-4: #232936;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #e6e8ee;
+  --text-dim: #a8aebc;
+  --text-mute: #6c7384;
+  --accent: #34d399;
+  --accent-2: #0ea5e9;
+  --accent-grad: linear-gradient(135deg, #34d399 0%, #0ea5e9 100%);
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; min-height: 100vh; }
+html { color-scheme: dark; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-0);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* ── Animated background ──────────────────────────────── */
+.bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background: radial-gradient(circle at 20% 10%, #0c1420 0%, var(--bg-0) 55%);
+}
+.bg-blob {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45;
+  animation: blob 22s ease-in-out infinite;
+}
+.bg-blob-1 { width: 480px; height: 480px; background: #34d399; top: -120px; left: -120px; }
+.bg-blob-2 { width: 540px; height: 540px; background: #0ea5e9; bottom: -160px; right: -140px; animation-delay: -7s; }
+.bg-blob-3 { width: 360px; height: 360px; background: #6366f1; top: 40%; left: 55%; animation-delay: -14s; opacity: 0.32; }
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-40px) scale(1.08); }
+  66% { transform: translate(-25px,35px) scale(0.94); }
+}
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+.bg-noise {
+  position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── Boot screen ──────────────────────────────────────── */
+.boslei-boot {
+  position: fixed; inset: 0; display: grid; place-items: center; gap: 18px;
+  background: var(--bg-0);
+}
+.boslei-boot-mark {
+  width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center;
+  background: var(--accent-grad); box-shadow: 0 20px 50px rgba(52,211,153,0.35);
+  font-size: 32px; animation: pulse 1.6s ease-in-out infinite;
+}
+.boslei-boot-label { font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-dim); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.85; }
+}
+
+/* ── Layout shell ─────────────────────────────────────── */
+.boslei-layout { display: flex; min-height: 100vh; position: relative; }
+.boslei-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.boslei-content { flex: 1; padding: 28px 36px 60px; min-width: 0; }
+
+/* ── Sidebar ──────────────────────────────────────────── */
+.boslei-sidebar {
+  width: 72px; background: rgba(11,14,20,0.85); backdrop-filter: blur(14px);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; padding: 18px 0 14px;
+  gap: 8px; position: sticky; top: 0; height: 100vh;
+}
+.boslei-sidebar-logo {
+  width: 42px; height: 42px; border-radius: 12px; background: var(--accent-grad);
+  display: grid; place-items: center; font-size: 20px; margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(52,211,153,0.35);
+}
+.boslei-sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.boslei-sidebar-item {
+  position: relative; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; color: var(--text-mute);
+  transition: background 0.15s, color 0.15s; font-size: 18px;
+}
+.boslei-sidebar-item:hover { background: var(--bg-3); color: var(--text); }
+.boslei-sidebar-item.active,
+.boslei-sidebar-item[data-active="true"] {
+  color: var(--text); background: var(--bg-3);
+}
+.boslei-sidebar-pip {
+  position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 22px; border-radius: 3px; background: var(--accent);
+}
+.boslei-sidebar-tooltip {
+  position: absolute; left: 56px; top: 50%; transform: translateY(-50%);
+  background: var(--bg-4); padding: 6px 10px; border-radius: 8px; font-size: 12px;
+  white-space: nowrap; box-shadow: var(--shadow-md); pointer-events: none;
+  opacity: 0; transition: opacity 0.12s; z-index: 50;
+}
+.boslei-sidebar-item:hover .boslei-sidebar-tooltip { opacity: 1; }
+.boslei-sidebar-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.boslei-sidebar-user { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.boslei-sidebar-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--accent-grad);
+  display: grid; place-items: center; font-weight: 600; color: white;
+}
+.boslei-sidebar-version { font-size: 10px; color: var(--text-mute); letter-spacing: 0.06em; }
+
+/* ── Topbar ───────────────────────────────────────────── */
+.boslei-topbar {
+  height: 60px; padding: 0 36px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: rgba(11,14,20,0.6); backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 30;
+}
+.boslei-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.boslei-topbar-right { display: flex; align-items: center; gap: 10px; }
+.boslei-topbar-crumb {
+  color: var(--text-mute); font-size: 13px; display: flex; align-items: center; gap: 8px;
+}
+.boslei-topbar-crumb-page { color: var(--text); font-weight: 500; }
+
+/* ── Workspace picker ─────────────────────────────────── */
+.boslei-ws-picker {
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px;
+  border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line);
+  cursor: pointer; transition: border-color 0.15s;
+}
+.boslei-ws-picker:hover { border-color: var(--line-strong); }
+.boslei-ws-icon {
+  width: 26px; height: 26px; border-radius: 7px; background: var(--accent-grad);
+  display: grid; place-items: center; font-size: 13px; font-weight: 600;
+}
+.boslei-ws-name { font-size: 13px; font-weight: 500; }
+.boslei-ws-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  padding: 6px; box-shadow: var(--shadow-lg); z-index: 40;
+}
+.boslei-ws-menu-label { font-size: 11px; color: var(--text-mute); padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.boslei-ws-item-name { font-size: 13px; }
+.boslei-ws-item-count { font-size: 11px; color: var(--text-mute); margin-left: auto; }
+.boslei-ws-menu-create {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px;
+  font-size: 13px; color: var(--accent); cursor: pointer; width: 100%;
+}
+.boslei-ws-menu-create:hover { background: var(--bg-3); }
+
+/* ── Page primitives ──────────────────────────────────── */
+.boslei-page { max-width: 1300px; margin: 0 auto; }
+.boslei-page-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 20px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.boslei-page-title { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.boslei-page-sub { color: var(--text-dim); font-size: 14px; margin-top: 4px; }
+.boslei-page-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.boslei-panel {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; margin-bottom: 20px;
+}
+.boslei-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 16px;
+}
+.boslei-panel-head h2, .boslei-panel-head h3 { font-size: 15px; font-weight: 600; }
+
+/* ── Hero (dashboard) ─────────────────────────────────── */
+.boslei-hero {
+  border-radius: var(--radius-lg); padding: 32px 36px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(52,211,153,0.18), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(14,165,233,0.16), transparent 55%),
+    var(--bg-2);
+  border: 1px solid var(--line); margin-bottom: 26px;
+}
+.boslei-hero-greeting { color: var(--text-dim); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.boslei-hero-title { font-size: 30px; font-weight: 600; margin: 6px 0 8px; letter-spacing: -0.025em; }
+.boslei-hero-sub { color: var(--text-dim); font-size: 14px; max-width: 560px; }
+.boslei-hero-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+/* ── Buttons ──────────────────────────────────────────── */
+.boslei-btn-primary, .boslei-btn-ghost, .boslei-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+.boslei-btn-primary {
+  background: var(--accent-grad); color: #062018;
+  box-shadow: 0 6px 16px rgba(52,211,153,0.25);
+}
+.boslei-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(52,211,153,0.35); }
+.boslei-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.boslei-btn-ghost {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--text);
+}
+.boslei-btn-ghost:hover { background: var(--bg-4); border-color: var(--line-strong); }
+.boslei-btn-ghost.sm { padding: 6px 10px; font-size: 12px; }
+.boslei-btn-ghost.small { padding: 6px 10px; font-size: 12px; }
+.boslei-icon-btn {
+  width: 34px; height: 34px; padding: 0;
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--text-dim);
+}
+.boslei-icon-btn:hover { color: var(--text); background: var(--bg-4); }
+
+/* ── Form controls ────────────────────────────────────── */
+.boslei-input, .boslei-textarea, .boslei-select, .boslei-search {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  background: var(--bg-1); border: 1px solid var(--line); color: var(--text);
+  font-size: 13px; transition: border-color 0.15s, background 0.15s;
+}
+.boslei-input:focus, .boslei-textarea:focus, .boslei-select:focus, .boslei-search:focus {
+  outline: none; border-color: var(--accent); background: var(--bg-2);
+}
+.boslei-textarea { min-height: 80px; resize: vertical; font-family: inherit; }
+.boslei-search { padding-left: 34px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a8aebc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>"); background-repeat: no-repeat; background-position: 10px center; }
+.boslei-label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; font-weight: 500; }
+.boslei-form-grid { display: grid; gap: 14px; }
+.boslei-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.boslei-picker-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.boslei-error-text { color: var(--danger); font-size: 12px; margin-top: 6px; }
+.boslei-hint-text { color: var(--text-mute); font-size: 12px; margin-top: 6px; }
+
+/* ── Chips / tags / pills ─────────────────────────────── */
+.boslei-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.boslei-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; background: var(--bg-3);
+  border: 1px solid var(--line); font-size: 12px; color: var(--text-dim);
+}
+.boslei-chip.active, .boslei-chip[data-active="true"] {
+  background: rgba(52,211,153,0.12); color: var(--accent); border-color: rgba(52,211,153,0.35);
+}
+.boslei-tag {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 500; background: var(--bg-3); color: var(--text-dim);
+}
+.boslei-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px; background: rgba(14,165,233,0.12);
+  color: var(--accent-2); font-size: 11px; font-weight: 600;
+}
+.boslei-key {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; color: var(--text-mute); padding: 2px 6px; background: var(--bg-3);
+  border-radius: 5px; border: 1px solid var(--line);
+}
+.boslei-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.boslei-tabs {
+  display: flex; gap: 4px; padding: 4px; background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: 12px; width: fit-content;
+}
+.boslei-tabs button {
+  padding: 7px 14px; border-radius: 8px; font-size: 12px; color: var(--text-dim);
+  font-weight: 500; transition: background 0.15s, color 0.15s;
+}
+.boslei-tabs button.active, .boslei-tabs button[data-active="true"] {
+  background: var(--bg-4); color: var(--text);
+}
+
+/* ── Empty / loading ──────────────────────────────────── */
+.boslei-empty, .boslei-empty-mini {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 60px 20px; color: var(--text-dim); gap: 10px;
+}
+.boslei-empty-mini { padding: 30px 16px; font-size: 13px; }
+.boslei-empty-icon { font-size: 36px; opacity: 0.7; }
+.boslei-loading {
+  display: grid; place-items: center; padding: 60px; color: var(--text-dim); font-size: 13px;
+}
+
+/* ── Project grid / cards ─────────────────────────────── */
+.boslei-project-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+}
+.boslei-project-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  cursor: pointer; display: flex; flex-direction: column; gap: 12px;
+}
+.boslei-project-card:hover {
+  transform: translateY(-2px); border-color: var(--line-strong); background: var(--bg-3);
+}
+.boslei-project-head { display: flex; align-items: center; gap: 12px; }
+.boslei-project-icon {
+  width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 18px; color: white; flex-shrink: 0;
+}
+.boslei-project-name { font-size: 15px; font-weight: 600; }
+.boslei-project-key {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; color: var(--text-mute);
+}
+.boslei-project-desc {
+  color: var(--text-dim); font-size: 13px; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.boslei-project-meta {
+  display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--text-mute);
+  margin-top: auto;
+}
+.boslei-project-stats { display: flex; gap: 14px; }
+.boslei-project-select {
+  padding: 8px 12px; border-radius: 10px; background: var(--bg-2);
+  border: 1px solid var(--line); display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-size: 13px;
+}
+
+/* ── Stats row ────────────────────────────────────────── */
+.boslei-stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+.boslei-stat-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; display: flex; align-items: center; gap: 14px;
+}
+.boslei-stat-icon {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--bg-3); font-size: 18px;
+}
+.boslei-stat-value { font-size: 22px; font-weight: 600; line-height: 1; }
+.boslei-stat-label { font-size: 12px; color: var(--text-mute); margin-top: 4px; }
+
+/* ── Dashboard / activity ─────────────────────────────── */
+.boslei-dashboard { display: grid; gap: 22px; }
+.boslei-activity { display: flex; flex-direction: column; gap: 10px; }
+.boslei-activity-row {
+  display: flex; gap: 12px; padding: 10px; border-radius: 10px;
+  transition: background 0.15s;
+}
+.boslei-activity-row:hover { background: var(--bg-3); }
+.boslei-activity-avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--accent-grad);
+  display: grid; place-items: center; font-size: 12px; font-weight: 600; color: white;
+  flex-shrink: 0;
+}
+.boslei-activity-body { flex: 1; min-width: 0; }
+.boslei-activity-title { font-size: 13px; }
+.boslei-activity-time { font-size: 11px; color: var(--text-mute); margin-top: 2px; }
+
+/* ── Progress ─────────────────────────────────────────── */
+.boslei-progress-row { display: flex; flex-direction: column; gap: 16px; }
+.boslei-progress-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px;
+}
+.boslei-progress-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 10px; font-size: 13px;
+}
+.boslei-progress-bar {
+  width: 100%; height: 8px; background: var(--bg-3);
+  border-radius: 4px; overflow: hidden;
+}
+.boslei-progress-fill {
+  height: 100%; background: var(--accent-grad); border-radius: 4px;
+  transition: width 0.3s ease;
+}
+.boslei-progress-foot {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-mute); margin-top: 6px;
+}
+
+/* ── Kanban board ─────────────────────────────────────── */
+.boslei-board-page { padding-bottom: 40px; }
+.boslei-board-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+}
+.boslei-board-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.boslei-external-banner, .boslei-board-external, .boslei-info-banner {
+  background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.25);
+  border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px;
+  font-size: 13px; color: var(--accent-2); display: flex; gap: 10px; align-items: center;
+}
+.boslei-board {
+  display: flex; gap: 14px; overflow-x: auto; padding-bottom: 14px;
+  scroll-snap-type: x proximity; min-height: 60vh;
+}
+.boslei-board-col {
+  width: 300px; flex-shrink: 0; background: var(--bg-1);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; flex-direction: column; max-height: 80vh; scroll-snap-align: start;
+}
+.boslei-board-col-head {
+  padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--line); position: sticky; top: 0;
+  background: var(--bg-1); border-top-left-radius: var(--radius); border-top-right-radius: var(--radius);
+}
+.boslei-board-col-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.boslei-board-col-title { font-size: 13px; font-weight: 600; flex: 1; }
+.boslei-board-col-body {
+  flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.boslei-board-col-empty {
+  padding: 24px 10px; text-align: center; color: var(--text-mute); font-size: 12px;
+  border: 1px dashed var(--line); border-radius: 10px;
+}
+.boslei-board-new-ticket {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.boslei-board-new-ticket-actions { display: flex; gap: 6px; }
+
+/* ── Ticket cards ─────────────────────────────────────── */
+.boslei-ticket-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; cursor: pointer; transition: border-color 0.15s, transform 0.1s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.boslei-ticket-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.boslei-ticket-card-head { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-mute); }
+.boslei-ticket-card-type {
+  display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border-radius: 5px; font-size: 11px; background: var(--bg-3);
+}
+.boslei-ticket-card-title { font-size: 13px; line-height: 1.4; }
+.boslei-ticket-card-labels { display: flex; flex-wrap: wrap; gap: 4px; }
+.boslei-ticket-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: var(--text-mute); margin-top: 2px;
+}
+.boslei-ticket-card-meta { display: flex; gap: 6px; align-items: center; }
+.boslei-ticket-card-date { font-size: 11px; color: var(--text-mute); }
+.boslei-ticket-card-user {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--bg-4);
+  display: grid; place-items: center; font-size: 10px; font-weight: 600;
+}
+
+/* ── Ticket detail modal ──────────────────────────────── */
+.boslei-ticket-modal { display: grid; grid-template-columns: 1fr 280px; gap: 24px; }
+.boslei-ticket-grid { display: grid; gap: 14px; }
+.boslei-ticket-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.boslei-ticket-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px; color: var(--text-mute);
+}
+.boslei-ticket-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.boslei-ticket-side {
+  background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 14px;
+}
+.boslei-ticket-title-input {
+  width: 100%; background: transparent; border: none; padding: 4px 0;
+  color: var(--text); font-size: 20px; font-weight: 600;
+}
+.boslei-ticket-title-input:focus { outline: none; }
+.boslei-row-title { font-size: 12px; color: var(--text-mute); margin-bottom: 4px; }
+.boslei-row-date { font-size: 12px; color: var(--text-dim); }
+.boslei-list { display: flex; flex-direction: column; gap: 6px; }
+.boslei-list-row {
+  padding: 8px 10px; border-radius: 8px; background: var(--bg-2);
+  display: flex; align-items: center; gap: 10px; font-size: 13px;
+}
+.boslei-label-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── Comments ─────────────────────────────────────────── */
+.boslei-comments { display: flex; flex-direction: column; gap: 12px; }
+.boslei-comment {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+}
+.boslei-comment-author { font-size: 13px; font-weight: 600; }
+.boslei-comment-date { font-size: 11px; color: var(--text-mute); margin-left: 6px; }
+.boslei-comment-body { font-size: 13px; margin-top: 6px; line-height: 1.55; white-space: pre-wrap; }
+.boslei-comment-form { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+
+/* ── Modal ────────────────────────────────────────────── */
+.boslei-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(5,7,11,0.7);
+  backdrop-filter: blur(6px); display: grid; place-items: center;
+  z-index: 100; padding: 20px; animation: fade-in 0.18s ease-out;
+}
+.boslei-modal {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg); animation: pop-in 0.2s ease-out;
+}
+.boslei-modal-wide { max-width: 880px; }
+.boslei-modal-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.boslei-modal-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 18px; }
+.boslei-modal-actions {
+  display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+/* ── Calendar ─────────────────────────────────────────── */
+.boslei-calendar-page { display: flex; flex-direction: column; gap: 18px; }
+.boslei-calendar-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.boslei-calendar-nav { display: flex; align-items: center; gap: 8px; }
+.boslei-calendar-title { font-size: 18px; font-weight: 600; min-width: 180px; text-align: center; text-transform: capitalize; }
+.boslei-calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px;
+}
+.boslei-calendar-header-day {
+  font-size: 11px; color: var(--text-mute); font-weight: 600;
+  text-transform: uppercase; padding: 6px 4px; text-align: center;
+}
+.boslei-calendar-grid > button,
+.boslei-calendar-grid > div[data-day] {
+  aspect-ratio: 1.1; min-height: 86px; padding: 6px; border-radius: 8px;
+  background: var(--bg-1); border: 1px solid transparent; text-align: left;
+  display: flex; flex-direction: column; gap: 4px; transition: border-color 0.12s;
+}
+.boslei-calendar-grid > button:hover { border-color: var(--line-strong); }
+.boslei-calendar-cell-num { font-size: 12px; color: var(--text-dim); }
+.boslei-calendar-cell-events { display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.boslei-calendar-more { font-size: 10px; color: var(--text-mute); }
+.boslei-calendar-detail {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px;
+}
+.boslei-calendar-detail-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.boslei-calendar-detail-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  border-radius: 8px; background: var(--bg-1); margin-bottom: 6px; font-size: 13px;
+}
+.boslei-calendar-detail-kind { font-size: 11px; color: var(--text-mute); }
+
+/* ── Sprints ──────────────────────────────────────────── */
+.boslei-sprint-section { display: flex; flex-direction: column; gap: 14px; }
+.boslei-sprint-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px;
+}
+.boslei-sprint-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.boslei-sprint-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.boslei-sprint-name { font-size: 15px; font-weight: 600; }
+.boslei-sprint-proj { font-size: 11px; color: var(--text-mute); }
+.boslei-sprint-goal { font-size: 13px; color: var(--text-dim); }
+.boslei-sprint-dates { font-size: 12px; color: var(--text-mute); }
+.boslei-sprint-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-dim); }
+.boslei-sprint-actions { display: flex; gap: 8px; }
+
+/* ── Templates ────────────────────────────────────────── */
+.boslei-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.boslei-tpl-grid-lg { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.boslei-tpl-card, .boslei-tpl-card-lg {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.15s, border-color 0.15s; cursor: pointer;
+}
+.boslei-tpl-card:hover, .boslei-tpl-card-lg:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.boslei-tpl-head { display: flex; align-items: center; gap: 10px; }
+.boslei-tpl-icon, .boslei-tpl-icon-lg {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--bg-3); font-size: 18px;
+}
+.boslei-tpl-icon-lg { width: 44px; height: 44px; font-size: 22px; }
+.boslei-tpl-name { font-size: 14px; font-weight: 600; }
+.boslei-tpl-cat {
+  font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.boslei-tpl-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+.boslei-tpl-actions { display: flex; gap: 6px; margin-top: auto; }
+
+/* ── Integrations / providers ─────────────────────────── */
+.boslei-integrations-section { display: flex; flex-direction: column; gap: 18px; }
+.boslei-provider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.boslei-provider-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.boslei-provider-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.boslei-provider-card.installed { border-color: rgba(52,211,153,0.4); }
+.boslei-provider-card.installed::after {
+  content: 'Conectado'; position: absolute; top: 12px; right: 12px;
+  background: rgba(52,211,153,0.15); color: var(--accent);
+  font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+}
+.boslei-provider-icon {
+  width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--bg-3); font-size: 20px;
+}
+.boslei-provider-name { font-size: 15px; font-weight: 600; }
+.boslei-provider-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+.boslei-provider-caps { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.boslei-provider-caps .boslei-tag { background: rgba(14,165,233,0.1); color: var(--accent-2); }
+
+/* ── Login ────────────────────────────────────────────── */
+.boslei-login-screen {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  position: relative; overflow: hidden;
+}
+.boslei-login-aurora {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.boslei-login-blob {
+  position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.55;
+  animation: blob 18s ease-in-out infinite;
+}
+.boslei-login-blob-1 { width: 520px; height: 520px; background: #34d399; top: -160px; left: -120px; }
+.boslei-login-blob-2 { width: 580px; height: 580px; background: #0ea5e9; bottom: -180px; right: -150px; animation-delay: -6s; }
+.boslei-login-blob-3 { width: 360px; height: 360px; background: #6366f1; top: 40%; left: 40%; animation-delay: -12s; opacity: 0.35; }
+.boslei-login-card {
+  position: relative; z-index: 1; width: 100%; max-width: 420px;
+  background: rgba(17,21,29,0.85); backdrop-filter: blur(18px);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 32px; box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.boslei-login-brand { display: flex; align-items: center; gap: 12px; }
+.boslei-login-logo {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--accent-grad);
+  display: grid; place-items: center; font-size: 22px;
+  box-shadow: 0 10px 30px rgba(52,211,153,0.4);
+}
+.boslei-login-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.boslei-login-subtitle { font-size: 13px; color: var(--text-dim); }
+.boslei-login-field { display: flex; flex-direction: column; gap: 6px; }
+.boslei-login-error {
+  font-size: 12px; color: var(--danger);
+  background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
+  padding: 8px 12px; border-radius: 8px;
+}
+.boslei-login-submit {
+  background: var(--accent-grad); color: #062018; padding: 11px 16px;
+  border-radius: 10px; font-weight: 600; font-size: 14px; transition: transform 0.1s;
+}
+.boslei-login-submit:hover { transform: translateY(-1px); }
+.boslei-login-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.boslei-login-switch { font-size: 12px; color: var(--text-dim); text-align: center; }
+.boslei-login-switch button { color: var(--accent); font-weight: 500; }
+.boslei-login-hint { font-size: 11px; color: var(--text-mute); text-align: center; }
+
+/* ── Utility wrap (small classes) ─────────────────────── */
+.wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm { font-size: 12px; }
+.small { font-size: 12px; }
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .boslei-content { padding: 18px; }
+  .boslei-sidebar { width: 60px; }
+  .boslei-ticket-modal { grid-template-columns: 1fr; }
+  .boslei-grid-2 { grid-template-columns: 1fr; }
+  .boslei-topbar { padding: 0 18px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Theme picker (Apariencia panel in Settings)
+   ───────────────────────────────────────────────────────────── */
+.boslei-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.boslei-theme-card {
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-start; text-align: left;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.boslei-theme-card:hover:not(:disabled) { border-color: var(--line-strong); background: var(--bg-3); }
+.boslei-theme-card:disabled { opacity: 0.55; cursor: progress; }
+.boslei-theme-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.boslei-theme-swatch {
+  display: inline-flex; gap: 4px;
+  width: 100%; height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.boslei-theme-swatch > span {
+  flex: 1;
+  display: block;
+}
+.boslei-theme-name { font-weight: 600; font-size: 14px; color: var(--text); }
+.boslei-theme-mode { font-size: 12px; color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
